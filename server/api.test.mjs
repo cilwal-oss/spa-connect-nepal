@@ -96,3 +96,27 @@ test("rows stored double-encoded are repaired on start-up", async () => {
   assert.deepEqual(r, { t: "object", s: "open" });
   assert.ok((await ok("GET", "/jobs")).some((j) => j.title === "Broken"));
 });
+
+test("Supabase sign-in: confirmed emails only, ADMIN_EMAILS become admin", async () => {
+  const realFetch = globalThis.fetch;
+  Object.assign(process.env, { SUPABASE_URL: "https://x.supabase.co", SUPABASE_ANON_KEY: "anon", ADMIN_EMAILS: "boss@spa.np" });
+  const people = {
+    good: { id: "u-good", email: "Boss@spa.np", email_confirmed_at: "2026-12-24T00:00:00Z", user_metadata: { name: "Boss" } },
+    unconfirmed: { id: "u-new", email: "client@test.np", email_confirmed_at: null },
+  };
+  globalThis.fetch = async (url, { headers }) => {
+    assert.equal(url, "https://x.supabase.co/auth/v1/user");
+    const u = people[headers.Authorization.replace("Bearer ", "")];
+    return { ok: !!u, json: async () => u };
+  };
+  try {
+    const me = await ok("GET", "/me", null, { authorization: "Bearer good" });
+    assert.deepEqual([me.email, me.role, me.name], ["boss@spa.np", "admin", "Boss"]);
+    assert.equal((await call("GET", "/me", null, { authorization: "Bearer unconfirmed" })).status, 401, "unconfirmed email is not signed in");
+    assert.equal((await call("GET", "/me", null, { authorization: "Bearer forged" })).status, 401);
+    assert.equal((await ok("GET", "/auth/config")).enabled, true);
+  } finally {
+    globalThis.fetch = realFetch;
+    for (const k of ["SUPABASE_URL", "SUPABASE_ANON_KEY", "ADMIN_EMAILS"]) delete process.env[k];
+  }
+});

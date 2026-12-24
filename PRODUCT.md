@@ -9,7 +9,7 @@ web
 ## Stack
 
 React app recovered from the original Emergent build (`archive/emergent/source`), rebuilt as a standalone project.
-Hosting on Vercel (owner's choice); backend as Vercel Functions under `/api`; logins via Clerk; data in Supabase Postgres.
+Hosting on Vercel (owner's choice); backend as Vercel Functions under `/api`; logins via Supabase Auth; data in Supabase Postgres.
 Code lives at github.com/cilwal-oss/spa-connect-nepal (private).
 
 ## Users

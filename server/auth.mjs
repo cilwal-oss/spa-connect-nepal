@@ -1,8 +1,17 @@
-import { verifyToken, createClerkClient } from "@clerk/backend";
-
 export const ROLES = ["admin", "team", "client"];
 const devAuth = () => process.env.DEV_AUTH === "1" && !process.env.VERCEL; // never on Vercel
 const adminEmails = () => (process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+export const authEnabled = () => !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
+
+// Asks Supabase who the token belongs to. This also rejects signed-out and expired sessions.
+async function supabaseUser(token) {
+  if (!authEnabled()) return null;
+  const r = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } }).catch(() => null);
+  if (!r?.ok) return null;
+  const u = await r.json();
+  // Only a confirmed email proves ownership; admin rights and "my orders" are both keyed by email.
+  return u?.id && u.email && u.email_confirmed_at ? u : null;
+}
 
 // Returns the signed-in user row (created on first sight) or null.
 export async function currentUser(q, headers) {
@@ -15,23 +24,20 @@ export async function currentUser(q, headers) {
     id = `dev_${email}`;
     name = email.split("@")[0];
   } else {
-    if (!process.env.CLERK_SECRET_KEY) return null;
-    try {
-      ({ sub: id } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY }));
-    } catch {
-      return null;
-    }
+    const u = await supabaseUser(token);
+    if (!u) return null;
+    ({ id, email } = u);
+    email = email.toLowerCase();
+    name = u.user_metadata?.name || email.split("@")[0];
   }
 
   let [user] = await q("select * from users where id = $1", [id]);
+  const listedAdmin = adminEmails().includes(email.toLowerCase());
   if (!user) {
-    if (!email) {
-      const u = await createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY }).users.getUser(id);
-      email = u.primaryEmailAddress?.emailAddress || u.emailAddresses?.[0]?.emailAddress || "";
-      name = [u.firstName, u.lastName].filter(Boolean).join(" ") || email.split("@")[0];
-    }
-    const role = ROLES.includes(devRole) ? devRole : adminEmails().includes(email.toLowerCase()) ? "admin" : "client";
+    const role = ROLES.includes(devRole) ? devRole : listedAdmin ? "admin" : "client";
     [user] = await q("insert into users (id, email, name, role) values ($1,$2,$3,$4) on conflict (id) do update set email = excluded.email returning *", [id, email, name, role]);
+  } else if (listedAdmin && user.role !== "admin" && !devRole) {
+    [user] = await q("update users set role = 'admin' where id = $1 returning *", [id]); // signed up before ADMIN_EMAILS was set
   }
   return user;
 }
