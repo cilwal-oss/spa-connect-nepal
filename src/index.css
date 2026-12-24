@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 14% 98%;
+    --foreground: 205 60% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 205 60% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 205 60% 15%;
+    --primary: 175 68% 17%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 33% 93%;
+    --secondary-foreground: 171 64% 22%;
+    --muted: 30 12% 95%;
+    --muted-foreground: 203 16% 40%;
+    --accent: 152 33% 93%;
+    --accent-foreground: 171 64% 22%;
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 5% 88%;
+    --input: 30 5% 86%;
+    --ring: 175 68% 17%;
+    --radius: 0.85rem;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-brand-cream text-brand-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-serif; }
+  ::selection { background: #0e4a45; color: #fff; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-mintText; }
+  .pill-tag { @apply inline-flex items-center gap-2 rounded-full border border-[#cfe6dc] bg-brand-mint px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-mintText; }
+  .h-display { @apply font-serif text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-brand-ink sm:text-5xl lg:text-6xl; }
+  .h-section { @apply font-serif text-3xl font-medium leading-tight tracking-[-0.01em] text-brand-ink sm:text-4xl; }
+  .lead-text { @apply text-sm leading-relaxed text-brand-sub md:text-base; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-line bg-white px-6 py-3 text-sm font-semibold text-brand-ink transition-colors duration-200 hover:border-brand-primary; }
+  .card-soft { @apply rounded-2xl border border-[#ebe9e6] bg-white shadow-[0_1px_2px_rgba(15,41,61,0.04)] transition-[box-shadow,transform] duration-300; }
+  .card-soft-hover { @apply hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_rgba(7,57,55,0.25)]; }
+  .field-label { @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-brand-sub; }
+  .chip { @apply cursor-pointer rounded-xl border border-brand-line bg-brand-sand/60 px-4 py-3 text-left text-sm transition-colors duration-200 hover:border-brand-primary/50; }
+  .chip-on { @apply border-brand-primary bg-brand-mint text-brand-mintText; }
+}
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* CRM and account screens: the browser's own surfaces, themed. */
+.admin, .account { font-variant-numeric: tabular-nums; }
+.admin :focus-visible, .account :focus-visible { outline: 2px solid rgb(14 74 69); outline-offset: 2px; border-radius: 8px; }
+.admin input:focus-visible, .admin select:focus-visible, .admin textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(14 74 69 / .14); }
+.admin { scrollbar-color: #d6d3cf transparent; scrollbar-width: thin; caret-color: #0e4a45; }
+.admin ::-webkit-scrollbar { width: 10px; height: 10px; }
+.admin ::-webkit-scrollbar-thumb { background: #d6d3cf; border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+.admin a { text-underline-offset: 3px; }
+/* The signature move: a handled client slides out of "Needs you". */
+.row-leave { animation: row-leave .42s cubic-bezier(.16,1,.3,1) forwards; overflow: hidden; }
+@keyframes row-leave {
+  0% { max-height: 120px; opacity: 1; transform: none; }
+  45% { opacity: 0; transform: translateX(28px); max-height: 120px; }
+  100% { opacity: 0; transform: translateX(28px); max-height: 0; padding-top: 0; padding-bottom: 0; }
+}
+.event-in { animation: event-in .5s cubic-bezier(.16,1,.3,1) both; }
+@keyframes event-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .row-leave, .event-in { animation-duration: 1ms; } }

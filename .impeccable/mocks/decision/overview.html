@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:14px/1.5 Manrope,sans-serif;color:#0f293d;background:#faf9f8;display:grid;grid-template-columns:248px 1fr}
+.rail{background:#073937;color:rgba(255,255,255,.72);padding:28px 20px;display:flex;flex-direction:column;gap:4px}
+.brand{font:500 21px 'EB Garamond',serif;color:#fff;margin-bottom:36px;padding:0 12px}
+.rail a{padding:10px 12px;border-radius:10px;font-weight:500}
+.rail a.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.rail .foot{margin-top:auto;font-size:12px;padding:0 12px;color:rgba(255,255,255,.5)}
+main{padding:48px 72px;display:flex;flex-direction:column;gap:48px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+h1{font:500 40px 'EB Garamond',serif;line-height:1.1}
+.top p{color:#556976;margin-top:6px}
+.range{border:1px solid #e3e2e1;border-radius:10px;padding:9px 16px;font-weight:600;font-size:13px;background:#fff}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:56px}
+.fig .l{font-size:12px;color:#556976;font-weight:600}
+.fig .v{font:500 52px 'EB Garamond',serif;line-height:1.1;margin-top:8px}
+.fig .s{font-size:13px;color:#135c51;margin-top:4px}
+.fig .s.warn{color:#9a5b12}
+.pipe{background:#fff;border:1px solid #ebe9e6;border-radius:18px;padding:28px 32px}
+.ph{display:flex;justify-content:space-between;margin-bottom:22px}
+.ph h2{font:500 24px 'EB Garamond',serif}.ph a{font-size:13px;font-weight:600;color:#135c51}
+.strip{display:flex;gap:4px;height:12px;border-radius:99px;overflow:hidden}
+.strip span{background:#cfe6dc}.strip span:nth-child(7){background:#073937}.strip span:nth-child(8){background:#efd9d9}
+.lbl{display:flex;margin-top:14px}
+.lbl div{font-size:12px;color:#556976}.lbl b{display:block;font-size:18px;color:#0f293d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1}
+.box{background:#fff;border:1px solid #ebe9e6;border-radius:18px;padding:28px 32px}
+.box h2{font:500 24px 'EB Garamond',serif;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #f1f0ef}
+.row b{font-weight:600}.row .m{color:#556976;font-size:13px}
+.row .d{font-size:13px;font-weight:600;color:#135c51}.row .d.o{color:#a33a2a}
+</style></head><body>
+<nav class="rail">
+  <div class="brand">Spa Connect Nepal</div>
+  <a class="on">Overview</a><a>Leads</a><a>Assessments</a><a>Orders</a><a>Jobs</a><a>Courses</a><a>Products</a><a>Team</a>
+  <div class="foot">Sample data</div>
+</nav>
+<main>
+  <div class="top"><div><h1>Good morning, Chandan</h1><p>Here's how December is going.</p></div><span class="range">This month</span></div>
+  <div class="figs">
+    <div class="fig"><div class="l">New leads</div><div class="v">38</div><div class="s">+9 on November</div></div>
+    <div class="fig"><div class="l">Open pipeline</div><div class="v">NPR 14.2L</div><div class="s">across 21 leads</div></div>
+    <div class="fig"><div class="l">Converted</div><div class="v">27%</div><div class="s">6 of 22 closed</div></div>
+    <div class="fig"><div class="l">Orders to confirm</div><div class="v">2</div><div class="s warn">oldest 1 day</div></div>
+  </div>
+  <div class="pipe">
+    <div class="ph"><h2>Pipeline</h2><a>Open board →</a></div>
+    <div class="strip"><span style="flex:9"></span><span style="flex:7"></span><span style="flex:5"></span><span style="flex:4"></span><span style="flex:3"></span><span style="flex:2"></span><span style="flex:6"></span><span style="flex:2"></span></div>
+    <div class="lbl"><div style="flex:9">New<b>9</b></div><div style="flex:7">Contacted<b>7</b></div><div style="flex:5">Qualified<b>5</b></div><div style="flex:4">Consult<b>4</b></div><div style="flex:3">Proposal<b>3</b></div><div style="flex:2">Neg.<b>2</b></div><div style="flex:6">Converted<b>6</b></div><div style="flex:2">Lost<b>2</b></div></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h2>Follow-ups due</h2>
+      <div class="row"><div><b>Bikash Gurung</b> <span class="m">· Qualified</span></div><span class="d o">Overdue · Mon</span></div>
+      <div class="row"><div><b>Sabina Shrestha</b> <span class="m">· Consultation</span></div><span class="d">Today</span></div>
+      <div class="row"><div><b>Nisha Karki</b> <span class="m">· Proposal sent</span></div><span class="d">Fri</span></div>
+    </div>
+    <div class="box"><h2>Latest enquiries</h2>
+      <div class="row"><div><b>Rajan Thapa</b> <span class="m">· Luxury advisory</span></div><span class="m">5h</span></div>
+      <div class="row"><div><b>Sabina Shrestha</b> <span class="m">· Consultancy</span></div><span class="m">Mon</span></div>
+      <div class="row"><div><b>Asha Rai</b> <span class="m">· Course: Foundation</span></div><span class="m">Sun</span></div>
+    </div>
+  </div>
+</main>
+</body></html>

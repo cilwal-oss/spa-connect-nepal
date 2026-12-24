@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T14:30:00+05:45",
+  "title": "Design System: Spa Connect Nepal",
+  "extensions": {
+    "colorMeta": {
+      "teal-dark": { "role": "primary", "displayName": "Teal Dark", "canonical": "#073937", "tonalRamp": ["#021614", "#073937", "#0e4a45", "#1f6a63", "#4f948c", "#8fbfb8", "#cfe6dc", "#e6f3ee"] },
+      "amber": { "role": "secondary", "displayName": "Needs-you Amber", "canonical": "#d89b37", "tonalRamp": ["#3d2808", "#5f401a", "#8a5410", "#b97d22", "#d89b37", "#ecc27e", "#f8e2bd", "#fff1dd"] },
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "#faf9f8", "tonalRamp": ["#0f293d", "#33495a", "#556976", "#7b8a94", "#b7bcbf", "#e3e2e1", "#f4f1ec", "#faf9f8"] },
+      "overdue-text": { "role": "state", "displayName": "Overdue", "canonical": "#a33a2a", "tonalRamp": ["#3f140d", "#7a2f22", "#a33a2a", "#c2492f", "#d9806c", "#ebb5a8", "#f6dcd5", "#fbeae5"] }
+    },
+    "shadows": { "log-bar": "0 8px 24px -16px rgba(7,57,55,0.35)" },
+    "motion": {
+      "row-leave": { "duration": "420ms", "easing": "cubic-bezier(.16,1,.3,1)", "use": "Handled client leaves the Needs-you list" },
+      "event-in": { "duration": "500ms", "easing": "cubic-bezier(.16,1,.3,1)", "use": "New timeline entry settles in" }
+    },
+    "focus": { "ring": "2px solid #0e4a45, offset 2px", "field": "0 0 0 3px rgba(14,74,69,.14)" },
+    "breakpoints": { "phone-to-desk": "1024px (rail + split view)", "form-columns": "640px" },
+    "components": {
+      "button-primary": { "html": "<button class=\"btn\">Log</button>", "css": ".btn{height:40px;padding:0 20px;border-radius:999px;background:#073937;color:#fff;font:600 13px Manrope,sans-serif;border:0}.btn:hover{background:#0e4a45}" },
+      "next-step-band": { "html": "<div class=\"band\"><div><b>● Next: Call to confirm Thursday's visit</b><span>Today · Anisha</span></div><button>Mark done</button></div>", "css": ".band{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:#fff1dd;font:14px Manrope,sans-serif;color:#0f293d}.band span{display:block;font-size:13px;color:#5f401a}.band button{margin-left:auto;height:36px;padding:0 20px;border-radius:999px;border:0;background:#073937;color:#fff;font-weight:600}" },
+      "input": { "html": "<input class=\"in\" placeholder=\"Search name, business, phone…\">", "css": ".in{height:44px;width:100%;padding:0 14px;border:1px solid #e3e2e1;border-radius:10px;background:#fff;font:14px Manrope,sans-serif;color:#0f293d}.in:focus{outline:none;border-color:#0e4a45;box-shadow:0 0 0 3px rgba(14,74,69,.14)}" }
+    },
+    "narrative": {
+      "northStar": "Every client is one conversation.",
+      "rules": ["The Needs-You Rule: amber only where a person must act.", "The Serif-for-People Rule: serif for people, pages and the numbers that matter; never for controls."],
+      "dos": ["Add new customer activity as events in the client's thread.", "Keep lists as single-column hairline rows."],
+      "donts": ["No KPI tiles on the CRM home.", "No amber decoration.", "No edit modals.", "No eyebrows above headings."]
+    }
+  }
+}

@@ -1,50 +1,45 @@
-# Spa Connect Nepal — moving off Emergent
+# Spa Connect Nepal: moving off Emergent
 
-Owner is moving their own site from Emergent (https://spa-growth-hub.emergent.host) to self-hosting.
-Chosen direction: **keep everything** (accounts, saved leads/orders, admin dashboard) — "Full: rebuild backend".
+The owner is moving their own site from Emergent (https://spa-growth-hub.emergent.host) to self-hosting on **Vercel**.
+Code lives at github.com/cilwal-oss/spa-connect-nepal (private, the owner's personal account, not the org).
 
-## What we have (all in `archive/emergent/`, saved 2026-12-24 — keep it, the live site may disappear)
-- `source/` — the **original React frontend source**, recovered from the public source map (53 files:
-  every page, Checkout, Account, Report, full admin: Dashboard, Leads, Orders, Assessments, Products,
-  Courses, Jobs, Users, CrudPage). Verified it matches the live bundle.
-- `static/js`, `static/css` — the compiled live app + stylesheet (Tailwind already compiled) and their maps.
-- `img/` — all site images. `api/*.json` — live products (12), courses (8), articles (3) with every field.
-- Not recovered: `package.json`, `tailwind.config.js`, `.env` — must be recreated (deps are visible in the map).
+## Status (2026-12-24)
+The rebuild runs locally, with the frontend and the full backend.
+- Public site: the React app, rebuilt from the recovered source. All 36 public pages match the snapshot height for height (`tools/verify.cjs`).
+- Backend: one Vercel function (`api/index.js` → `server/routes.mjs`) on Postgres. `npm test` covers the important flows and all 8 tests pass.
+- Admin (`/admin`) and My account (`/account`) are **redesigned** using the impeccable skill. The chosen direction is "Conversations": every client is one thread.
+  The design rules are in `DESIGN.md`, and the direction contract is in `.impeccable/surfaces/src-pages-admin.md`.
 
-## Frontend facts
-- API base: `source/lib/api.js` → `${REACT_APP_BACKEND_URL}/api`, axios; auth header `Bearer <Clerk token>`.
-- Auth = **Clerk**. App fetches `GET /api/clerk/config` → `{enabled, publishable_key, proxy_url}`.
-  Current Clerk instance belongs to Emergent's account → owner needs their own Clerk app; existing users must re-register.
-- Roles from `GET /me`: `admin`, `team`, else normal user.
-- Cart lives in localStorage `scn_cart_v1`; checkout `POST /orders {..form, items:[{product_id, qty}]}` (requires sign-in).
+## Run it locally
+`npm install`, then `npm run dev`, then open http://127.0.0.1:5173.
+- No accounts are needed. The database is PGlite (real Postgres in-process), stored in `.data/` (git-ignored, safe to delete).
+- Sign-in is a dev form (pick Admin / Team / Customer). It only works locally, because `DEV_AUTH` is never on in Vercel.
 
-## Backend to write (endpoints the app calls)
-Public: GET /clerk/config, /products, /products/:slug, /courses, /courses/:slug, /articles, /articles/:slug;
-POST /enquiries `{name,email,phone,company,location,message,source,service_interest,details}`;
-POST /assessments `{answers, contact_name, email, phone}` → report; GET /assessments/:id?token=, /assessments/:id/pdf?token=;
-POST /assessments/:id/consultation; POST /jobs/:id/apply; GET /jobs.
-Signed-in: GET /me, /my/orders, /my/enquiries, /my/assessments, /my/applications; POST /orders.
-Staff: GET /admin/stats, /admin/leads(?stage=,?open=), /admin/leads/:id, PATCH /admin/leads/:id, POST /admin/leads,
-POST /admin/leads/:id/notes, /admin/orders + PATCH, /admin/applications + PATCH, /admin/assessments,
-generic CRUD POST/PUT/DELETE /admin/:resource(/:id) (products, courses, jobs, articles?), PATCH /users/:id/role, GET /users, /team.
-Report fields the UI reads: score, maturity, pillars, report (text), ai_generated, consultation_requested, answers, created_at.
-Scoring + AI report text + PDF were server-side on Emergent and are NOT in the source — must be designed anew.
+## Layout
+- `src/`: React (Vite and Tailwind 3). Auth goes only through `src/lib/auth.jsx` (Clerk, or the dev sign-in).
+- `server/`:
+  - `routes.mjs`: every endpoint, with validation at the boundary.
+  - `db.mjs`: schema, migration and seed. The catalogue is seeded from `server/seed/*.json` on the first run.
+  - `auth.mjs`: Clerk token verification and roles.
+  - `assessment.mjs`: the **new rule-based** scoring, report text and PDF. Emergent's version was never recovered.
+- Key data rule: website enquiries, assessments and orders from the same email join **one client** (`leads`). Each one adds an event to that client's thread, and the raw submission is also kept in its own table.
 
-## Plan
-1. Rebuild frontend as a normal React project from `source/` (recreate package.json/tailwind config; or reuse compiled CSS).
-2. Backend: Netlify Functions at `/api/*` + Supabase Postgres (data) + Clerk (logins) — all free tiers.
-3. Seed products/courses/articles from `api/*.json`. Owner exports existing leads/orders from Emergent admin before cancelling.
-4. Host on Netlify; SPA fallback `/* /index.html 200`.
+## To go live
+1. Create accounts:
+   - **Supabase:** copy the Postgres connection string (the pooler, port 6543). The tables create themselves on first request.
+   - **Clerk:** create your own application. The old one belongs to Emergent, so existing users will need to sign up again.
+2. In Vercel, import the GitHub repo and set these env vars (see `.env.example`): `DATABASE_URL`, `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `ADMIN_EMAILS` (your email; that account becomes admin on first sign-in).
+3. Bring the old data across: export leads, orders and assessments from the Emergent admin before cancelling. An import script still needs writing once the export format is known.
+4. Point the domain, then delete `archive/` and `site/` once the live site is checked.
 
-## Needs from the owner
-- Accounts: Clerk, Supabase, Netlify (free). Their keys go in env vars — never in the repo.
-- Export current leads/orders/assessments from the Emergent admin.
-- Decide: AI-written assessment reports (needs an AI API key, small cost) or rule-based report text.
+## Open decisions and known gaps
+- Assessment reports are rule-based (no AI). Adding AI-written text later is a contained change in `server/assessment.mjs`.
+- No email or WhatsApp notifications when a new enquiry arrives. The CRM shows it, but nobody is pinged.
+- No spam protection on public forms (rate limit or captcha) yet.
+- Vercel Hobby is non-commercial; Pro is $20/mo.
 
-## Other work in this folder
-- `site/` — static snapshot of all 36 public pages (pixel-exact, verified by tools/verify.js). Superseded by the plan
-  above once the React app runs; still useful as a fallback.
-- `archive/handbuilt-v1/` — earliest hand-built version (index/academy/shop). Superseded; safe to delete.
-- Hosting decision: **Vercel** (owner chose it; note Hobby plan is non-commercial — Pro is $20/mo). Backend = Vercel Functions under `/api`.
-- Code lives at github.com/cilwal-oss/spa-connect-nepal (private, owner's personal account — not the org).
-- `tools/` — Playwright (Firefox) helpers: snapshot.js, verify.js, compare.js, probe.js (blocks API writes), forms.js.
+## Other folders
+- `archive/emergent/`: recovered original source, compiled bundle and images. Keep it until the new site is live.
+- `site/`: static snapshot of the 36 public pages, used as the visual reference by `tools/verify.cjs`.
+- `archive/handbuilt-v1/`: earliest hand-built version. Superseded; safe to delete.
+- `tools/`: Playwright (Firefox) helpers: snapshot.cjs, verify.cjs (LIVE / LOCAL env vars), compare.cjs, probe.cjs (blocks API writes), forms.cjs.

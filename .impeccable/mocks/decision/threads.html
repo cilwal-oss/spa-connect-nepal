@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Conversations</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:14px/1.5 Manrope,sans-serif;color:#0f293d;background:#faf9f8;display:grid;grid-template-columns:232px 384px 1fr}
+.rail{background:#073937;color:rgba(255,255,255,.72);padding:28px 20px;display:flex;flex-direction:column;gap:4px}
+.brand{font:500 21px 'EB Garamond',serif;color:#fff;margin-bottom:36px;padding:0 12px}
+.rail a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;font-weight:500}
+.rail a.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.rail .n{font-size:12px;background:#d89b37;color:#073937;border-radius:99px;padding:0 8px;font-weight:700}
+.rail .foot{margin-top:auto;font-size:12px;padding:0 12px;color:rgba(255,255,255,.5)}
+.list{border-right:1px solid #e3e2e1;background:#fff;display:flex;flex-direction:column}
+.lh{padding:28px 28px 16px}
+.lh h1{font:500 30px 'EB Garamond',serif}
+.search{margin-top:16px;height:40px;border:1px solid #e3e2e1;border-radius:10px;padding:0 14px;display:flex;align-items:center;color:#8a99a3}
+.tabs{display:flex;gap:20px;padding:0 28px;border-bottom:1px solid #eeedec;font-size:13px;color:#556976}
+.tabs span{padding:10px 0}.tabs .on{color:#0f293d;font-weight:600;border-bottom:2px solid #073937}
+.item{padding:18px 28px;border-bottom:1px solid #f1f0ef;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.item.on{background:#e6f3ee}
+.item b{font-weight:600}.item .t{font-size:12px;color:#8a99a3}
+.item p{grid-column:1/-1;color:#556976;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due{grid-column:1/-1;font-size:12px;font-weight:600;color:#9a5b12}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d89b37;margin-right:6px}
+.thread{display:flex;flex-direction:column;min-width:0}
+.th{padding:28px 56px 20px;display:flex;justify-content:space-between;align-items:flex-start}
+.th h2{font:500 34px 'EB Garamond',serif;line-height:1.1}
+.th .sub{color:#556976;margin-top:6px}
+.stage{font-size:12px;font-weight:600;background:#e6f3ee;color:#135c51;border-radius:99px;padding:6px 14px}
+.next{margin:0 56px;padding:16px 20px;border-radius:14px;background:#fff1dd;display:flex;align-items:center;gap:16px}
+.next b{font-weight:700}.next .who{margin-left:auto;color:#5f401a;font-size:13px}
+.next button{border:0;background:#073937;color:#fff;font:600 13px Manrope;border-radius:99px;padding:9px 18px}
+.feed{flex:1;padding:32px 56px;display:flex;flex-direction:column;gap:28px;overflow:hidden}
+.ev{display:grid;grid-template-columns:120px 1fr;gap:24px}
+.ev .when{font-size:12px;color:#8a99a3;padding-top:3px}
+.ev .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#135c51}
+.ev .body{max-width:620px}
+.ev .body p{margin-top:6px;color:#33495a;line-height:1.6}
+.card{margin-top:10px;border:1px solid #ebe9e6;border-radius:12px;padding:14px 18px;background:#fff;font-size:13px;color:#556976;display:flex;gap:28px}
+.card b{display:block;color:#0f293d;font-weight:600;font-size:14px}
+.compose{margin:0 56px 28px;border:1px solid #e3e2e1;border-radius:14px;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.compose .kind{font-size:12px;font-weight:600;border:1px solid #e3e2e1;border-radius:99px;padding:5px 12px;color:#556976}
+.compose .kind.on{background:#073937;border-color:#073937;color:#fff}
+.compose .ph{flex:1;color:#8a99a3;margin-left:6px}
+.compose button{border:0;background:#073937;color:#fff;font:600 13px Manrope;border-radius:10px;padding:9px 18px}
+</style></head><body>
+<nav class="rail">
+  <div class="brand">Spa Connect Nepal</div>
+  <a class="on">Clients <span class="n">4</span></a><a>Pipeline</a><a>Orders <span class="n">2</span></a><a>Assessments</a><a>Applications</a><a>Catalogue</a><a>Team</a>
+  <div class="foot">Sample data</div>
+</nav>
+<section class="list">
+  <div class="lh"><h1>Clients</h1><div class="search">Search name, business, phone…</div></div>
+  <div class="tabs"><span class="on">Needs you · 4</span><span>Mine</span><span>All</span></div>
+  <div class="item on"><b>Sabina Shrestha</b><span class="t">2h</span><p>Himalayan Glow Spa · Consultation request</p><div class="due"><span class="dot"></span>Follow up today</div></div>
+  <div class="item"><b>Rajan Thapa</b><span class="t">5h</span><p>Lakeside Retreat, Pokhara · Luxury advisory</p><div class="due"><span class="dot"></span>New · not answered yet</div></div>
+  <div class="item"><b>Pema Lama</b><span class="t">1d</span><p>Order #1042 · Hydra Facial Device</p><div class="due"><span class="dot"></span>Confirm order</div></div>
+  <div class="item"><b>Bikash Gurung</b><span class="t">2d</span><p>Assessment score 58 · asked for a call</p><div class="due"><span class="dot"></span>Overdue since Mon</div></div>
+  <div class="item"><b>Nisha Karki</b><span class="t">3d</span><p>Proposal sent · Digital marketing plan</p></div>
+</section>
+<main class="thread">
+  <div class="th"><div><h2>Sabina Shrestha</h2><div class="sub">Himalayan Glow Spa · Thamel, Kathmandu · +977 980 000 0000</div></div><span class="stage">Consultation</span></div>
+  <div class="next"><span class="dot"></span><b>Next: call to confirm Thursday's visit</b><span class="who">Today · Anisha</span><button>Mark done</button></div>
+  <div class="feed">
+    <div class="ev"><div class="when">Today, 10:12</div><div class="body"><div class="k">Call · Anisha</div><p>Wants a full audit before the new branch opens in March. Prefers WhatsApp. Visit set for Thursday 2pm.</p></div></div>
+    <div class="ev"><div class="when">Mon, 16:40</div><div class="body"><div class="k">Assessment</div><div class="card"><div><b>62 / 100</b>Overall</div><div><b>Developing</b>Maturity</div><div><b>Marketing</b>Weakest area</div></div></div></div>
+    <div class="ev"><div class="when">Mon, 16:31</div><div class="body"><div class="k">Website enquiry · Consultancy</div><p>Operational Audits, Revenue Optimisation. Preferred: in person. "We are opening a second spa and want our SOPs ready."</p></div></div>
+  </div>
+  <div class="compose"><span class="kind on">Call</span><span class="kind">Note</span><span class="kind">Email</span><span class="kind">Meeting</span><span class="ph">What happened? What's next?</span><button>Log</button></div>
+</main>
+</body></html>

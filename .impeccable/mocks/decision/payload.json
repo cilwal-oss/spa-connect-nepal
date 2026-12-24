@@ -1,0 +1,46 @@
+{
+  "title": "Choose how the admin is organised",
+  "question": "Same brand, three ways to structure the admin. Pick the one your team would open every morning.",
+  "options": [
+    {
+      "id": "threads",
+      "kind": "assigned",
+      "label": "Conversations",
+      "kicker": "THE ROLL",
+      "lineage": "the WhatsApp threads your clients already live in",
+      "thesis": "Every lead is a conversation: one calm thread per client, with the next step pinned on top.",
+      "palette": ["#073937", "#faf9f8", "#e6f3ee", "#0f293d", "#d89b37"],
+      "materials": ["thread timeline", "pinned next-step bar"],
+      "viewport": "Left: client list sorted by who needs you. Right: one thread of calls, notes and orders, next step and owner pinned above it, a log-it bar below.",
+      "risk": "The pipeline overview is a second screen, not the first thing you see.",
+      "html": ".impeccable/mocks/decision/threads.html"
+    },
+    {
+      "id": "overview",
+      "kind": "dealt",
+      "label": "Overview",
+      "lineage": "the familiar admin home",
+      "thesis": "Open on the numbers: a few large figures, the pipeline at a glance, follow-ups due.",
+      "palette": ["#073937", "#faf9f8", "#f4f1ec", "#0f293d", "#d89b37"],
+      "materials": ["large figures", "pipeline strip"],
+      "viewport": "Side rail, four big numbers with room to breathe, the eight stages as one strip, follow-ups due beside recent enquiries.",
+      "risk": "Familiar; tells you how things stand more than what to do next.",
+      "html": ".impeccable/mocks/decision/overview.html"
+    },
+    {
+      "id": "today",
+      "kind": "dealt",
+      "label": "Today",
+      "lineage": "a morning to-do list",
+      "thesis": "Open on what needs you today: one short list, each item with a single obvious action.",
+      "palette": ["#073937", "#faf9f8", "#fff1dd", "#0f293d", "#e6f3ee"],
+      "materials": ["single column", "one action per row"],
+      "viewport": "A narrow centred column: new enquiries to answer, follow-ups due, orders to confirm. Everything else sits one click away in the top bar.",
+      "risk": "Wide screens look sparse; the numbers live a click away.",
+      "html": ".impeccable/mocks/decision/today.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": { "value": "code", "toggle": false }
+}

@@ -1,11 +1,11 @@
 // Check every page of the static copy against the live site: same height, no broken images, no dead internal links.
-// Usage: node tools/verify.js   (needs the local server on 127.0.0.1:8080 serving ./site)
+// Usage: node tools/verify.cjs  (LIVE / LOCAL env vars override the two base URLs)
 const { firefox } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const LIVE = 'https://spa-growth-hub.emergent.host';
-const LOCAL = 'http://127.0.0.1:8080';
+const LIVE = process.env.LIVE || 'https://spa-growth-hub.emergent.host';
+const LOCAL = process.env.LOCAL || 'http://127.0.0.1:8080';
 const SITE = path.join(__dirname, '..', 'site');
 
 // every saved page is site/<route>/index.html

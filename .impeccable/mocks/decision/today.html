@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Today</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font:15px/1.5 Manrope,sans-serif;color:#0f293d;background:#faf9f8}
+header{height:68px;background:#073937;color:rgba(255,255,255,.75);display:flex;align-items:center;padding:0 48px;gap:32px;font-weight:500;font-size:14px}
+.brand{font:500 21px 'EB Garamond',serif;color:#fff;margin-right:24px}
+header .on{color:#fff;font-weight:600}
+header .me{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#d89b37;color:#073937;display:grid;place-items:center;font-weight:700}
+main{width:720px;margin:0 auto;padding:64px 0}
+.date{font-size:13px;color:#556976;font-weight:600}
+h1{font:500 46px 'EB Garamond',serif;line-height:1.1;margin-top:6px}
+.sum{color:#556976;margin-top:10px}
+.group{margin-top:52px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #e3e2e1}
+.gh h2{font:600 13px Manrope;letter-spacing:.14em;text-transform:uppercase;color:#135c51}
+.gh span{font-size:13px;color:#8a99a3}
+.task{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid #f1f0ef}
+.task .who b{font-weight:600}
+.task .who div{font-size:13px;color:#556976}
+.task .tag{font-size:12px;font-weight:600;border-radius:99px;padding:4px 12px;background:#fff1dd;color:#5f401a}
+.task .tag.red{background:#fbeaea;color:#8a2a1e}
+.task .act{margin-left:auto;display:flex;gap:10px}
+.btn{border:0;border-radius:99px;padding:10px 20px;font:600 13px Manrope;background:#073937;color:#fff}
+.btn.ghost{background:#fff;color:#0f293d;border:1px solid #e3e2e1}
+.foot{margin-top:40px;font-size:13px;color:#8a99a3}
+</style></head><body>
+<header><span class="brand">Spa Connect Nepal</span><span class="on">Today</span><span>Leads</span><span>Orders</span><span>Assessments</span><span>Jobs</span><span>Catalogue</span><span>Team</span><span class="me">C</span></header>
+<main>
+  <div class="date">Tuesday, 24 December</div>
+  <h1>5 things need you today</h1>
+  <p class="sum">2 new enquiries, 2 follow-ups and 1 order. Sample data.</p>
+  <section class="group">
+    <div class="gh"><h2>Answer new enquiries</h2><span>2</span></div>
+    <div class="task"><div class="who"><b>Rajan Thapa</b><div>Lakeside Retreat, Pokhara · Luxury advisory · 5h ago</div></div><div class="act"><button class="btn ghost">Open</button><button class="btn">Reply on WhatsApp</button></div></div>
+    <div class="task"><div class="who"><b>Asha Rai</b><div>Foundation in Spa Therapy · register for next batch · Sun</div></div><div class="act"><button class="btn ghost">Open</button><button class="btn">Reply</button></div></div>
+  </section>
+  <section class="group">
+    <div class="gh"><h2>Follow up</h2><span>2</span></div>
+    <div class="task"><div class="who"><b>Bikash Gurung</b><div>Assessment 58/100 · asked for a call</div></div><span class="tag red">Overdue · Mon</span><div class="act"><button class="btn">Log call</button></div></div>
+    <div class="task"><div class="who"><b>Sabina Shrestha</b><div>Himalayan Glow Spa · confirm Thursday's visit</div></div><span class="tag">Today</span><div class="act"><button class="btn">Log call</button></div></div>
+  </section>
+  <section class="group">
+    <div class="gh"><h2>Confirm orders</h2><span>1</span></div>
+    <div class="task"><div class="who"><b>Order #1042 · Pema Lama</b><div>Hydra Facial Device · NPR 2,45,000 · yesterday</div></div><div class="act"><button class="btn ghost">View</button><button class="btn">Confirm</button></div></div>
+  </section>
+  <p class="foot">Nothing else is waiting. Everything else is under Leads, Orders and Assessments.</p>
+</main>
+</body></html>
