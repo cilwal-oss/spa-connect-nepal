@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spa Academy — Spa Connect Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Spa Connect Nepal — Your Integrated Business Partner"></a>
+    <nav class="nav-links">
+      <a href="index.html#about">About</a>
+      <div class="dd">
+        <a href="index.html#services" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="dd-menu">
+          <a href="index.html#services"><b>Business Consultancy</b><span>Strategy, operations &amp; performance</span></a>
+          <a href="index.html#services"><b>Digital Marketing</b><span>Brand, social, SEO &amp; campaigns</span></a>
+          <a href="index.html#services"><b>Luxury Advisory</b><span>For resorts, hotels &amp; premium spas</span></a>
+          <a href="index.html#services"><b>HR &amp; Workforce</b><span>Recruitment, placement &amp; HR systems</span></a>
+          <a href="index.html#contact"><b>Business Assessment</b><span>Free diagnostic &amp; personalised report</span></a>
+        </div>
+      </div>
+      <a href="academy.html" class="active" aria-current="page">Academy</a>
+      <a href="shop.html">E-commerce</a>
+      <a href="index.html#insights">Insights</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="shop.html" aria-label="Cart" class="cart-link"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></a>
+      <a href="#" class="signin"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Sign in</a>
+      <a href="#contact" class="btn">Let’s Grow Together <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<section class="ac-hero">
+  <div class="wrap">
+    <div>
+      <span class="ac-pill"><i></i>SPA ACADEMY · COLLABORATIVE LEARNING</span>
+      <h1>Learn Skills.<em>Build Careers.</em></h1>
+      <p>Professional training in spa therapy, Ayurveda, beauty, management and hospitality — for aspiring professionals, working therapists, managers, owners and institutes.</p>
+      <div class="ac-cta">
+        <a href="#courses" class="btn">Explore Courses <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="#partner" class="btn-light">Become a Training Partner</a>
+      </div>
+    </div>
+    <div class="ac-photo">
+      <img src="images/academy-hero.jpg" alt="Guests relaxing at a mountain spa retreat in Nepal">
+      <div class="ac-note"><small>PRACTICAL FIRST</small><p>Hands-on learning designed with industry needs in mind.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="courses">
+  <div class="wrap">
+    <h2 class="h2">Explore training programmes.</h2>
+    <div class="chips" id="aud">
+      <button class="on" data-a="all">All audiences</button>
+      <button data-a="aspiring">Aspiring spa professionals</button>
+      <button data-a="therapists">Existing therapists</button>
+      <button data-a="managers">Spa and salon managers</button>
+      <button data-a="owners">Business owners</button>
+      <button data-a="hospitality">Hospitality professionals</button>
+      <button data-a="institutes">Training institutes</button>
+    </div>
+    <select class="cat-select" id="cat" aria-label="Filter by category">
+      <option value="all">All categories</option>
+      <option>Massage Therapy</option><option>Ayurveda</option><option>Spa Management</option><option>Spa Entrepreneurship</option>
+      <option>Hospitality Excellence</option><option>Beauty &amp; Aesthetics</option><option>Soft Skills &amp; Leadership</option>
+    </select>
+    <!-- shortcut: which audiences each course suits is my guess; adjust data-aud per card -->
+    <div class="cgrid" id="cgrid">
+      <article class="cc" data-aud="aspiring"><span class="chip">Massage Therapy</span><h3>Foundation in Spa Therapy</h3><p>A practical starting point covering anatomy basics, hygiene, client care and core massage techniques.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>In-person, practical</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="therapists"><span class="chip">Massage Therapy</span><h3>Advanced Therapeutic Techniques</h3><p>Deepen your practice with deep tissue, hot stone and targeted therapeutic protocols.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>4 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>In-person, practical</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="aspiring therapists"><span class="chip">Ayurveda</span><h3>Ayurveda &amp; Panchakarma Essentials</h3><p>An introduction to Ayurvedic principles and traditional therapies such as Abhyanga and Shirodhara.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>In-person</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="managers owners"><span class="chip">Spa Management</span><h3>Spa &amp; Salon Management</h3><p>Run a profitable, well-organised spa: menus, scheduling, inventory, KPIs and team leadership.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>Blended (online + workshops)</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="owners"><span class="chip">Spa Entrepreneurship</span><h3>Spa Business Ownership Bootcamp</h3><p>Plan, launch and grow a wellness business with sound pricing, marketing and financial basics.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3 days</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>Intensive workshop</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="hospitality managers"><span class="chip">Hospitality Excellence</span><h3>Hospitality &amp; Guest Experience Excellence</h3><p>Front-desk, reception and guest-journey skills for spas within hotels and resorts.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>In-person</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="aspiring therapists"><span class="chip">Beauty &amp; Aesthetics</span><h3>Beauty &amp; Skin Care Fundamentals</h3><p>Core facial treatments, skin analysis and product knowledge for salon and spa settings.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>In-person, practical</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <article class="cc" data-aud="institutes therapists"><span class="chip">Soft Skills &amp; Leadership</span><h3>Trainer Development Programme</h3><p>For institutes and senior therapists who teach: lesson planning, assessment and practical coaching.</p><div class="cc-meta"><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>4 weeks</div><div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg>Blended</div></div><a href="#" class="cc-link">View course <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+      <p class="cc-empty" hidden>No programmes match these filters yet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="partner" id="partner">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Co-Engineered Learning</div>
+      <h2 class="h2">Training partnerships &amp; corporate training.</h2>
+      <div class="pcard">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+        <h3>For training institutes</h3>
+        <p>Partner with us on curriculum input, student referrals, trainer development and graduate placement support.</p>
+      </div>
+      <div class="pcard">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+        <h3>Corporate &amp; in-house training</h3>
+        <p>Custom training delivered at your spa, hotel or salon — service standards, techniques, guest experience and leadership.</p>
+      </div>
+    </div>
+    <form class="enquiry" id="enquiry">
+      <h3>Enquire about partnership or corporate training</h3>
+      <div class="fgrid">
+        <label>Full name *<input name="name" required autocomplete="name"></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Business / Organisation<input name="org" autocomplete="organization"></label>
+        <label>Location<input name="location"></label>
+        <label>Number of participants<input name="participants" type="number" min="1"></label>
+      </div>
+      <div class="interest">
+        <span class="lbl">I'm interested in</span>
+        <div class="tags">
+          <button type="button" aria-pressed="false">Corporate / in-house training</button>
+          <button type="button" aria-pressed="false">Training partnership</button>
+          <button type="button" aria-pressed="false">Trainer development</button>
+          <button type="button" aria-pressed="false">Graduate placement</button>
+        </div>
+      </div>
+      <label class="help">How can we help?<textarea name="message"></textarea></label>
+      <button type="submit" class="btn">Send Enquiry <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // course filters: audience chip + category select
+  const grid = document.getElementById('cgrid'), cat = document.getElementById('cat');
+  let aud = 'all';
+  function filter(){
+    let shown = 0;
+    grid.querySelectorAll('.cc').forEach(c => {
+      const ok = (aud === 'all' || c.dataset.aud.split(' ').includes(aud)) &&
+                 (cat.value === 'all' || c.querySelector('.chip').textContent === cat.value);
+      c.hidden = !ok; shown += ok;
+    });
+    grid.querySelector('.cc-empty').hidden = shown > 0;
+  }
+  document.getElementById('aud').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#aud button').forEach(x => x.classList.toggle('on', x === b));
+    aud = b.dataset.a; filter();
+  });
+  cat.addEventListener('change', filter);
+
+  // enquiry: toggle interest tags; send via the visitor's email app
+  document.querySelectorAll('.tags button').forEach(b => b.addEventListener('click', () =>
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  // shortcut: mailto needs the visitor's mail app; swap for a form service (e.g. Formspree) when hosting
+  document.getElementById('enquiry').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, v = n => f.elements[n].value.trim();
+    const interests = [...f.querySelectorAll('.tags [aria-pressed="true"]')].map(b => b.textContent).join(', ');
+    const body = `Name: ${v('name')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nOrganisation: ${v('org')}\nLocation: ${v('location')}\nParticipants: ${v('participants')}\nInterested in: ${interests}\n\n${v('message')}`;
+    location.href = 'mailto:concierge@spaconnectnepal.com?subject=' + encodeURIComponent('Training enquiry — ' + v('name')) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <a href="index.html" class="foot-logo"><img src="images/logo.png" alt="Spa Connect Nepal"></a>
+      <p class="foot-about">Your integrated business partner for spa, salon and wellness growth — strategy, marketing, people, training and technology under one roof.</p>
+      <span class="cities"><i></i>Kathmandu • Pokhara • Lumbini</span>
+    </div>
+    <div>
+      <h4>QUICK LINKS</h4>
+      <ul><li><a href="#">Digital Marketing</a></li><li><a href="#">Business Consultancy</a></li><li><a href="academy.html">Spa Academy</a></li><li><a href="#">Business Assessment</a></li><li><a href="index.html#insights">Industry Insights</a></li></ul>
+    </div>
+    <div>
+      <h4>GROWTH SOLUTIONS</h4>
+      <ul><li><a href="#">Luxury Advisory</a></li><li><a href="#">HR &amp; Workforce</a></li><li><a href="#">Careers &amp; Jobs</a></li><li><a href="shop.html">Spa Store</a></li><li><a href="#">Build Your Marketing Plan</a></li></ul>
+    </div>
+    <div>
+      <h4>HEADQUARTERS &amp; CONTACT</h4>
+      <ul class="contact">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Heritage Plaza, Level 4, Durbarmarg, Kathmandu 44600, Nepal</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><a href="https://wa.me/9779801234567">WhatsApp: +977 980 123 4567</a></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:concierge@spaconnectnepal.com">concierge@spaconnectnepal.com</a></li>
+      </ul>
+      <a href="#" class="consult">Schedule Advisory Consultation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>© 2026 Spa Connect Nepal. All rights reserved.</span>
+      <nav><a href="#">Privacy Policy</a><a href="#">Terms</a></nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

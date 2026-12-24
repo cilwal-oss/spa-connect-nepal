@@ -1,0 +1,17 @@
+{
+  "name": "spa-connect-nepal",
+  "version": "1.0.0",
+  "description": "Spa Connect Nepal website, moving off Emergent",
+  "scripts": {
+    "snapshot": "node tools/snapshot.js",
+    "verify": "node tools/verify.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}
