@@ -99,7 +99,7 @@ test("rows stored double-encoded are repaired on start-up", async () => {
 
 test("Supabase sign-in: confirmed emails only, ADMIN_EMAILS become admin", async () => {
   const realFetch = globalThis.fetch;
-  Object.assign(process.env, { SUPABASE_URL: "https://x.supabase.co", SUPABASE_ANON_KEY: "anon", ADMIN_EMAILS: "boss@spa.np" });
+  Object.assign(process.env, { SUPABASE_URL: "https://x.supabase.co/rest/v1/", SUPABASE_ANON_KEY: "anon", ADMIN_EMAILS: "boss@spa.np" });
   const people = {
     good: { id: "u-good", email: "Boss@spa.np", email_confirmed_at: "2026-12-24T00:00:00Z", user_metadata: { name: "Boss" } },
     unconfirmed: { id: "u-new", email: "client@test.np", email_confirmed_at: null },

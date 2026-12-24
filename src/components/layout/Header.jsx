@@ -57,7 +57,7 @@ export default function Header() {
         <Link to="/" data-testid="header-logo" className="shrink-0">
           <img src="/img/logo-tight.png" alt="Spa Connect Nepal" className="h-9 w-auto sm:h-10" />
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-7 whitespace-nowrap lg:flex">
           {NAV.map((n) => (n.children ? <Dropdown key={n.key} item={n} /> : (
             <NavLink key={n.to} to={n.to} className={linkCls} data-testid={`nav-${n.key}`}>{n.label}</NavLink>
           )))}

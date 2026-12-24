@@ -2,11 +2,13 @@ export const ROLES = ["admin", "team", "client"];
 const devAuth = () => process.env.DEV_AUTH === "1" && !process.env.VERCEL; // never on Vercel
 const adminEmails = () => (process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
 export const authEnabled = () => !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
+// Accept the URL however it was pasted (e.g. with /rest/v1/ on the end): only the origin matters.
+export const supabaseUrl = () => { try { return new URL(process.env.SUPABASE_URL).origin; } catch { return null; } };
 
 // Asks Supabase who the token belongs to. This also rejects signed-out and expired sessions.
 async function supabaseUser(token) {
   if (!authEnabled()) return null;
-  const r = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } }).catch(() => null);
+  const r = await fetch(`${supabaseUrl()}/auth/v1/user`, { headers: { apikey: process.env.SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } }).catch(() => null);
   if (!r?.ok) return null;
   const u = await r.json();
   // Only a confirmed email proves ownership; admin rights and "my orders" are both keyed by email.

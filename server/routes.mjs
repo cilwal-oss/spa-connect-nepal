@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { db } from "./db.mjs";
-import { currentUser, isStaff, ROLES, authEnabled } from "./auth.mjs";
+import { currentUser, isStaff, ROLES, authEnabled, supabaseUrl } from "./auth.mjs";
 import { scoreAssessment, reportPdf } from "./assessment.mjs";
 
 export const STAGES = ["New Lead", "Contacted", "Qualified", "Consultation", "Proposal Sent", "Negotiation", "Converted", "Lost"];
@@ -70,7 +70,7 @@ const route = (method, path, access, fn) => R.push({ method, parts: path.split("
 // The anon key is public by design (it ships to every browser); row access is enforced here, not by it.
 route("GET", "/auth/config", "public", () => ({
   enabled: authEnabled(),
-  url: authEnabled() ? process.env.SUPABASE_URL : null,
+  url: authEnabled() ? supabaseUrl() : null,
   anon_key: authEnabled() ? process.env.SUPABASE_ANON_KEY : null,
   dev: process.env.DEV_AUTH === "1" && !process.env.VERCEL,
 }));
