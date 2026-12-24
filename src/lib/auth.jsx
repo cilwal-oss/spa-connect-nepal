@@ -63,8 +63,9 @@ function DevSignIn() {
   );
 }
 
-export const SignIn = (props) => (MODE === "clerk" ? <Clerk.SignIn {...props} /> : <DevSignIn />);
-export const SignUp = (props) => (MODE === "clerk" ? <Clerk.SignUp {...props} /> : <DevSignIn />);
+const SignInOff = () => <p className="max-w-sm text-sm leading-relaxed text-brand-sub">Sign-in isn't switched on yet. Please contact us on WhatsApp in the meantime.</p>;
+export const SignIn = (props) => (MODE === "clerk" ? <Clerk.SignIn {...props} /> : MODE === "off" ? <SignInOff /> : <DevSignIn />);
+export const SignUp = (props) => (MODE === "clerk" ? <Clerk.SignUp {...props} /> : MODE === "off" ? <SignInOff /> : <DevSignIn />);
 
 const appearance = {
   variables: { colorPrimary: "#0e4a45", colorForeground: "#0f293d", colorBackground: "#ffffff", fontFamily: "Manrope, system-ui, sans-serif", borderRadius: "0.75rem" },
@@ -83,7 +84,7 @@ export function AuthProvider({ children }) {
     const load = async (attempt = 0) => {
       try {
         const cfg = await (await fetch("/api/clerk/config")).json();
-        if (cfg.enabled || cfg.dev) { MODE = cfg.enabled ? "clerk" : "dev"; return cancelled || setConfig(cfg); }
+        if ("enabled" in cfg) { MODE = cfg.enabled ? "clerk" : cfg.dev ? "dev" : "off"; return cancelled || setConfig(cfg); }
       } catch {}
       if (cancelled) return;
       if (attempt >= 10) return setFailed(true);
@@ -95,6 +96,7 @@ export function AuthProvider({ children }) {
 
   if (failed) return <p style={{ padding: 24 }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config) return null;
+  if (MODE === "off") return <Dev.Provider value={{ user: null, setUser: () => {} }}>{children}</Dev.Provider>; // no Clerk keys: site works, sign-in says so
   if (MODE === "dev") return <Dev.Provider value={{ user: devUser, setUser: setDevUser }}>{children}</Dev.Provider>;
   return (
     <Clerk.ClerkProvider publishableKey={config.publishable_key} appearance={appearance}

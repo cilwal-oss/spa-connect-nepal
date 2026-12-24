@@ -321,7 +321,7 @@ export async function handle({ method, path, query = {}, body = {}, headers = {}
   }
   if (!match) return { status: 404, body: { detail: "Not found" } };
   try {
-    const q = await db();
+    const q = async (text, params) => (await db())(text, params); // connect only when a route actually queries
     let cached;
     const user = () => (cached ??= currentUser(q, headers));
     const me = match.r.access === "public" ? null : await user();
