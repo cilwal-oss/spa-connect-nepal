@@ -50,7 +50,7 @@ async function touchLead(q, p, event) {
   return lead;
 }
 const addEvent = (q, lead_id, { kind, text = null, data = {}, author = null }) =>
-  q("insert into lead_events (lead_id, kind, text, data, author) values ($1,$2,$3,$4::jsonb,$5)", [lead_id, kind, text, json(data), author]);
+  q("insert into lead_events (lead_id, kind, text, data, author) values ($1,$2,$3,$4::text::jsonb,$5)", [lead_id, kind, text, json(data), author]);
 
 const LEAD_COLS = `l.*, u.name as assigned_name,
   (select row_to_json(e) from (select kind, text, data, created_at from lead_events where lead_id = l.id and kind <> 'system' order by created_at desc limit 1) e) as last`;
@@ -98,12 +98,12 @@ route("POST", "/enquiries", "public", async ({ q, body, user }) => {
   const details = Object.fromEntries(Object.entries(body.details || {}).slice(0, 20).map(([k, v]) => [str(k, 60), str(v, 500)]));
   const reference = ref();
   const lead = await touchLead(q, p, { kind: "enquiry", text: p.message, data: { source: p.source, service_interest: p.service_interest, details, reference } });
-  await q("insert into enquiries (reference, user_id, email, source, service_interest, message, payload, lead_id) values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8)",
+  await q("insert into enquiries (reference, user_id, email, source, service_interest, message, payload, lead_id) values ($1,$2,$3,$4,$5,$6,$7::text::jsonb,$8)",
     [reference, p.user_id || null, p.email, p.source, p.service_interest, p.message, json({ ...p, details }), lead.id]);
   if (p.source === "employer" && details.role_title) {
     const data = { title: details.role_title, employer: p.company || p.name, location: p.location, type: details.employment_type || "Full-time",
       salary: details.salary || "Negotiable", status: "pending", description: p.message, requirements: [], positions: details.positions || "" };
-    await q("insert into items (kind, slug, data) values ('jobs', $1, $2::jsonb)", [`${slugify(data.title)}-${randomBytes(2).toString("hex")}`, json(data)]);
+    await q("insert into items (kind, slug, data) values ('jobs', $1, $2::text::jsonb)", [`${slugify(data.title)}-${randomBytes(2).toString("hex")}`, json(data)]);
   }
   return { id: lead.id, reference, message: "Thank you. Our team will contact you within 1–2 business days." };
 });
@@ -120,9 +120,9 @@ route("POST", "/assessments", "public", async ({ q, body, user }) => {
   const token = randomBytes(16).toString("hex");
   const [a] = await q(
     `insert into assessments (token, user_id, contact, answers, score, maturity, pillars, report, lead_id)
-     values ($1,$2,$3::jsonb,$4::jsonb,$5,$6,$7::jsonb,$8::jsonb,$9) returning id`,
+     values ($1,$2,$3::text::jsonb,$4::text::jsonb,$5,$6,$7::text::jsonb,$8::text::jsonb,$9) returning id`,
     [token, me?.id || null, json(contact), json(answers), score, maturity, json(pillars), json(report), lead.id]);
-  await q("update lead_events set data = data || $2::jsonb where lead_id = $1 and kind = 'assessment' and not data ? 'id'", [lead.id, json({ id: a.id })]);
+  await q("update lead_events set data = data || $2::text::jsonb where lead_id = $1 and kind = 'assessment' and not data ? 'id'", [lead.id, json({ id: a.id })]);
   return { id: a.id, token };
 });
 route("GET", "/assessments/:id", "public", async (ctx) => {
@@ -136,7 +136,7 @@ route("GET", "/assessments/:id/pdf", "public", async (ctx) => {
 route("POST", "/assessments/:id/consultation", "public", async (ctx) => {
   const a = await canSeeAssessment(ctx.q, { ...ctx, query: { token: ctx.body.token } }, ctx.params.id);
   const c = { preferred_date: isoDate(ctx.body.preferred_date), message: str(ctx.body.message, 2000) };
-  await ctx.q("update assessments set consultation_requested = true, consultation = $2::jsonb where id = $1", [a.id, json(c)]);
+  await ctx.q("update assessments set consultation_requested = true, consultation = $2::text::jsonb where id = $1", [a.id, json(c)]);
   if (a.lead_id) {
     await ctx.q("update leads set unread = true, updated_at = now(), next_step = coalesce(next_step, 'Arrange the consultation') where id = $1", [a.lead_id]);
     await addEvent(ctx.q, a.lead_id, { kind: "consultation_request", text: c.message, data: { preferred_date: c.preferred_date, assessment_id: a.id } });
@@ -149,7 +149,7 @@ async function apply(ctx, job) {
   const b = ctx.body;
   const data = { name: need(b.name, "Name", 120), email: email(b.email), phone: str(b.phone, 40), location: str(b.location, 120),
     role_sought: str(b.role_sought, 160), experience_years: str(b.experience_years, 40), skills: str(b.skills, 2000), message: str(b.message, 5000) };
-  await ctx.q("insert into applications (job_id, job_title, user_id, data) values ($1,$2,$3,$4::jsonb)",
+  await ctx.q("insert into applications (job_id, job_title, user_id, data) values ($1,$2,$3,$4::text::jsonb)",
     [job?.id || null, job ? job.title : "Talent profile", me?.id || null, json(data)]);
   return { message: "Thank you. We'll be in touch if there's a match." };
 }
@@ -185,9 +185,9 @@ route("POST", "/orders", "user", async ({ q, body, me }) => {
   const total = items.reduce((s, i) => s + i.price_npr * i.qty, 0);
   const lead = await touchLead(q, { ...customer, location: customer.city, source: "order", user_id: me.id }, { kind: "order", data: { total, items: items.length } });
   const [{ n }] = await q("select count(*)::int as n from orders");
-  const [o] = await q("insert into orders (order_no, user_id, customer, items, total, lead_id) values ($1,$2,$3::jsonb,$4::jsonb,$5,$6) returning *",
+  const [o] = await q("insert into orders (order_no, user_id, customer, items, total, lead_id) values ($1,$2,$3::text::jsonb,$4::text::jsonb,$5,$6) returning *",
     [`SCN-${String(1001 + n)}-${randomBytes(1).toString("hex").toUpperCase()}`, me.id, json(customer), json(items), total, lead.id]);
-  await q("update lead_events set data = data || $2::jsonb where lead_id = $1 and kind = 'order' and not data ? 'order_no'", [lead.id, json({ order_no: o.order_no, id: o.id })]);
+  await q("update lead_events set data = data || $2::text::jsonb where lead_id = $1 and kind = 'order' and not data ? 'order_no'", [lead.id, json({ order_no: o.order_no, id: o.id })]);
   return o;
 });
 
@@ -288,12 +288,12 @@ route("POST", "/admin/items/:kind", "staff", async ({ q, params, body }) => {
   const { id, slug, created_at, ...data } = body || {};
   const base = slugify(slug || data.title || data.name);
   const [taken] = await q("select 1 from items where kind = $1 and slug = $2", [kind, base]);
-  const [r] = await q("insert into items (kind, slug, data) values ($1,$2,$3::jsonb) returning *", [kind, taken ? `${base}-${randomBytes(2).toString("hex")}` : base, json(data)]);
+  const [r] = await q("insert into items (kind, slug, data) values ($1,$2,$3::text::jsonb) returning *", [kind, taken ? `${base}-${randomBytes(2).toString("hex")}` : base, json(data)]);
   return item(r);
 });
 route("PUT", "/admin/items/:kind/:id", "staff", async ({ q, params, body }) => {
   const { id, slug, created_at, ...data } = body || {};
-  const [r] = await q("update items set data = $3::jsonb where kind = $1 and id = $2 returning *", [oneOf(params.kind, KINDS, "kind"), params.id, json(data)]).catch(() => []);
+  const [r] = await q("update items set data = $3::text::jsonb where kind = $1 and id = $2 returning *", [oneOf(params.kind, KINDS, "kind"), params.id, json(data)]).catch(() => []);
   return item(r) || fail(404, "Not found");
 });
 route("DELETE", "/admin/items/:kind/:id", "staff", async ({ q, params }) => {

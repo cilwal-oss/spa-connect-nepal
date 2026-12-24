@@ -86,3 +86,13 @@ test("admins cannot demote themselves", async () => {
   const me = await ok("GET", "/me", null, as("admin"));
   assert.equal((await call("PATCH", `/users/${me.id}/role`, { role: "team" }, as("admin"))).status, 422);
 });
+
+test("rows stored double-encoded are repaired on start-up", async () => {
+  const { db, migrate } = await import("./db.mjs");
+  const q = await db();
+  await q("insert into items (kind, slug, data) values ('jobs', 'broken', to_jsonb($1::text))", [JSON.stringify({ title: "Broken", status: "open" })]);
+  await migrate(q);
+  const [r] = await q("select jsonb_typeof(data) as t, data->>'status' as s from items where slug = 'broken'");
+  assert.deepEqual(r, { t: "object", s: "open" });
+  assert.ok((await ok("GET", "/jobs")).some((j) => j.title === "Broken"));
+});

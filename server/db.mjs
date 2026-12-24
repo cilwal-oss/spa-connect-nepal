@@ -78,16 +78,30 @@ create table if not exists applications (
 );
 `;
 
-async function migrate(q) {
+const JSON_COLS = {
+  items: ["data"], lead_events: ["data"], enquiries: ["payload"], orders: ["customer", "items"],
+  assessments: ["contact", "answers", "pillars", "report", "consultation"], applications: ["data"],
+};
+
+export async function migrate(q) {
   for (const stmt of SCHEMA.split(";").map((s) => s.trim()).filter(Boolean)) await q(stmt);
-  const [{ n }] = await q("select count(*)::int as n from items");
-  if (n) return;
-  // First run: seed the catalogue recovered from the old site.
+  // Repair rows the first deploy stored double-encoded (postgres.js JSON-encoded a string sent to a ::jsonb param).
+  for (const [table, cols] of Object.entries(JSON_COLS))
+    for (const c of cols) await q(`update ${table} set ${c} = (${c} #>> '{}')::jsonb where jsonb_typeof(${c}) = 'string'`);
+  // Seed the catalogue recovered from the old site, once per kind. The marker row means a kind
+  // the owner later empties on purpose is never re-seeded, and an interrupted seed resumes.
+  await q("create table if not exists seeded (kind text primary key)");
+  const done = new Set((await q("select kind from seeded")).map((r) => r.kind));
   for (const kind of ["products", "courses", "articles", "jobs"]) {
-    const rows = JSON.parse(readFileSync(new URL(`./seed/${kind}.json`, import.meta.url), "utf8"));
-    for (const { id, slug, created_at, ...data } of rows) {
-      const s = slug || data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      await q("insert into items (id, kind, slug, data, created_at) values ($1,$2,$3,$4::jsonb,$5) on conflict do nothing", [id, kind, s, JSON.stringify(data), created_at || data.published_at || new Date().toISOString()]);
-    }
+    if (done.has(kind)) continue;
+    const rows = JSON.parse(readFileSync(new URL(`./seed/${kind}.json`, import.meta.url), "utf8")).map(({ id, slug, created_at, ...data }) => ({
+      id, data, slug: slug || data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      created_at: created_at || data.published_at || new Date().toISOString(),
+    }));
+    // One round trip per kind: slow cold starts against a far-away database were cutting the seed short.
+    await q(`insert into items (id, kind, slug, data, created_at)
+      select (r->>'id')::uuid, $1, r->>'slug', r->'data', (r->>'created_at')::timestamptz from jsonb_array_elements($2::text::jsonb) r
+      on conflict do nothing`, [kind, JSON.stringify(rows)]);
+    await q("insert into seeded (kind) values ($1) on conflict do nothing", [kind]);
   }
 }
